@@ -22,4 +22,5 @@ $("search").oninput=renderList;$("category").onchange=renderList;
 $("export").onclick=()=>{let blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),country:"India",steps:108,records:state},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="successlabs-india-108-evidence.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $("reset").onclick=()=>{if(confirm("Clear locally saved mission progress? Export first if needed.")){state={};persist();select(current)}};
 fetch("./data/steps.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(d=>{steps=d.steps;if(steps.length!==108||new Set(steps.map(s=>s.id)).size!==108)throw Error("Expected 108 unique steps");[...new Set(steps.map(s=>s.category))].forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;$("category").append(o)});select(Math.min(108,Math.max(1,Number(location.hash.replace("#step-",""))||1)));updateProgress()}).catch(e=>$("detail").textContent="Unable to load 108-step data: "+e.message);
-</script></body></html>
+</script><!-- sla-success-ai:begin --><script src="https://nbnayak88.github.io/learning-township/assets/success-ai.js" defer></script><!-- sla-success-ai:end -->
+</body></html>
