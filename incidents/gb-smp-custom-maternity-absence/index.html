@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UK Payroll | SMP absence mapping</title><meta property="og:title" content="UK Payroll Incident | SMP and custom maternity absence"><meta property="og:description" content="Explore IT0088, IT2001 and GBSXP through an evidence-led payroll investigation."><meta property="og:type" content="website"><meta property="og:url" content="https://nbnayak88.github.io/payroll/incidents/gb-smp-custom-maternity-absence/index.html"><style>body{margin:0;background:#f4f9ed;color:#17351e;font:17px/1.65 system-ui}header{background:linear-gradient(120deg,#173e23,#427b16);color:white;padding:40px 6%}main{max-width:850px;margin:auto;padding:24px}section{background:white;border:1px solid #c9dfb9;border-radius:16px;padding:24px;margin:18px 0}a{color:#286b16}header a{color:white}h1{line-height:1.2}pre{white-space:pre-wrap;font:inherit}label{display:block;margin:10px 0}</style></head><body><header><a href="../../">SuccessLabs Academy · Payroll</a><p>PY-GB · Incident learning lab · Open</p><h1>SMP and custom maternity leave absence mapping</h1><p>IT0088 · IT2001 · GBSXP</p></header><main><section><a href="https://github.com/nbnayak88/payroll/issues/1">GitHub incident tracker</a><pre>## Scenario
+Fictional OmniVerse Energy UK. Determine how IT0088 SMP and IT2001 standard absence 0600 are associated, and how custom absence 5000 can be recognized by GBSXP. No actual payroll failure or system release supplied.
+## Reproduction
+1. In a nonproduction GB payroll system, create eligible synthetic employee data and IT0088.
+2. Record 0600 in IT2001 and simulate payroll with detailed log; capture GBSXP inputs and statutory results.
+3. Compare absence configuration (including T554S, grouping and validity) and UK statutory absence settings via SPRO. Use PE04 documentation for GBSXP and inspect actual configuration reads with authorized debugging if necessary.
+4. Repeat with 5000, identical dates and eligibility, first before and then after verified mapping changes.
+## Hypotheses, not verified fixes
+A statutory absence classification or other UK-specific mapping may drive recognition; do not assume direct subtype hardcoding or that copying T554S alone is sufficient. Verify exact table/view, key and field in target release before transport. Prefer standard configuration over enhancement.
+## Acceptance and QA
+- Unit: compare 0600/5000 configuration and effective dates.
+- Functional: eligible employee yields identical statutory entitlement and payment results for both codes.
+- Negative: unrelated absence and ineligible employee do not incorrectly trigger SMP.
+- Integration: if EC replication is used, verify source absence mapping to IT2001 and dates.
+- Regression: retro changes, return to work, overlapping absences, other statutory payments and occupational maternity pay.
+- Evidence: anonymized configuration exports, GBSXP log, payroll result comparison, SAP Cloud ALM test/defect references and Tricentis evidence where available.
+## Prevention
+Maintain statutory mapping inventory, transport review and regression pack. No production changes until UK payroll SME and QA sign-off.
+Status: Open — configuration clarification; exact mapping and root cause unverified.
+</pre></section><section><h2>Evidence checklist</h2><label><input type="checkbox"> Standard baseline captured</label><label><input type="checkbox"> Custom mapping identified</label><label><input type="checkbox"> GBSXP trace compared</label><label><input type="checkbox"> Regression passed</label><label><input type="checkbox"> SME and QA approved</label><p>Checklist is a learning aid, not proof of SAP execution.</p></section></main></body></html>
